@@ -32,7 +32,7 @@ Curious about what powers my daily workflow? Explore a full rundown of the [hard
   <span>Find me on:</span>
   <a href="https://github.com/sakibreza229" target="_blank"><span op75 i-simple-icons-github /> GitHub</a>
   <a href="https://bsky.app/profile/sakibreza229.bsky.social" target="_blank"><span op75 i-ri-bluesky-fill /> Bluesky</a>
-  <a href="https://linkedin.com/in/sakibreza229" target="_blank"><span op75 i-simple-icons-linkedin /> LinkedIn</a>
+  <a href="https://linkedin.com/in/sakibreza279" target="_blank"><span op75 i-simple-icons-linkedin /> LinkedIn</a>
   <a href="https://discord.com/users/1179018513382375447" target="_blank"><span op75 i-simple-icons-discord /> Discord</a>
 </p>
 
