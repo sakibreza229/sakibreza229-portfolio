@@ -2,8 +2,7 @@ import type { ParallaxOptions } from 'img-auto-parallax/types'
 import dayjs from 'dayjs'
 
 export const isDark = useDark()
-export const englishOnly = useLocalStorage('antfu-english-only', false)
-export const galleryView = useLocalStorage<'cover' | 'contain'>('antfu-gallery-view', 'cover')
+export const galleryView = useLocalStorage<'cover' | 'contain'>('sakibreza-gallery-view', 'cover')
 
 /**
  * Settings shared by every `<img-auto-parallax>` on the site (photo grid, slides and the zoomed-in view).

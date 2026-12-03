@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Post } from '~/types'
 import { useRouter } from 'vue-router/auto'
-import { englishOnly, formatDate } from '~/logics'
+import { formatDate } from '~/logics'
 
 const props = defineProps<{
   type?: string
@@ -30,8 +30,7 @@ const posts = computed(() =>
     ...(props.posts || routes),
     ...props.extra || [],
   ]
-    .sort((a, b) => +new Date(b.date) - +new Date(a.date))
-    .filter(i => !englishOnly.value || !i.lang || i.lang === 'en'),
+    .sort((a, b) => +new Date(b.date) - +new Date(a.date)),
 )
 
 const getYear = (a: Date | string | number) => new Date(a).getFullYear()
@@ -88,7 +87,12 @@ function getGroupName(p: Post) {
           class="item block font-normal mb-6 mt-2 no-underline"
         >
           <li class="no-underline" flex="~ col md:row gap-2 md:items-center">
-            <div class="title text-lg leading-1.2em" flex="~ gap-2">
+            <div class="title text-lg leading-1.2em min-w-0" flex="~ gap-2 items-center">
+              <span
+                v-if="(route as any).badge"
+                align-middle flex-none
+                class="text-xs font-mono bg-zinc:15 text-zinc5 rounded px-1 py-0.5 ml--12 mr2 my-auto hidden md:block"
+              >{{ (route as any).badge }}</span>
               <span
                 v-if="route.lang === 'zh'"
                 align-middle flex-none
@@ -99,7 +103,7 @@ function getGroupName(p: Post) {
                 align-middle flex-none
                 class="text-xs bg-zinc:15 text-zinc5 rounded px-1 py-0.5 ml--15 mr2 my-auto hidden md:block"
               >日本語</span>
-              <span align-middle>{{ route.title }}</span>
+              <span align-middle class="truncate" :title="route.title">{{ route.title }}</span>
               <span
                 v-if="route.redirect"
                 align-middle op50 flex-none text-xs ml--1.5
@@ -108,7 +112,7 @@ function getGroupName(p: Post) {
               />
             </div>
 
-            <div flex="~ gap-2 items-center">
+            <div flex="~ gap-2 items-center shrink-0">
               <span
                 v-if="route.inperson"
                 align-middle op50 flex-none
@@ -134,6 +138,11 @@ function getGroupName(p: Post) {
               <span v-if="route.duration" text-sm op40 ws-nowrap>· {{ route.duration }}</span>
               <span v-if="route.platform" text-sm op40 ws-nowrap>· {{ route.platform }}</span>
               <span v-if="route.place" text-sm op40 ws-nowrap md:hidden>· {{ route.place }}</span>
+              <span
+                v-if="(route as any).badge"
+                align-middle flex-none
+                class="text-xs font-mono bg-zinc:15 text-zinc5 rounded px-1 py-0.5 my-auto md:hidden"
+              >{{ (route as any).badge }}</span>
               <span
                 v-if="route.lang === 'zh'"
                 align-middle flex-none

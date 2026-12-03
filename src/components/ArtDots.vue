@@ -24,7 +24,7 @@ function getForceOnPoint(x: number, y: number, z: number) {
 const mountedScope = effectScope()
 
 function createDotTexture(app: Application) {
-  const g = new Graphics().circle(0, 0, 1).fill(0xCCCCCC)
+  const g = new Graphics().circle(0, 0, 1).fill(0x9B82F3)
   return app.renderer.generateTexture(g)
 }
 

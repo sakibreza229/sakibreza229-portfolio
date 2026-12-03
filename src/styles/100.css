@@ -1,0 +1,67 @@
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  justify-content: center;
+  background: white;
+  color: #222;
+  font-family: var(--font-mono, 'DM Mono', monospace);
+}
+
+html.dark .paper {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.paper .link {
+  color: #a3a3a3;
+  transition: color 0.15s ease;
+  user-select: none;
+}
+
+.paper .link:hover {
+  color: #404040;
+}
+
+.paper .centered {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.paper .index-page {
+  max-height: 100%;
+  padding: 60px 40px 30px 40px;
+  overflow: auto;
+}
+
+.paper .box {
+  width: 400px;
+  height: 400px;
+}
+
+.paper .large.box {
+  width: 800px;
+  height: 800px;
+}
+
+.paper .box:not(.borderless) {
+  border: 1px solid black;
+}
+
+.paper .box-heading {
+  position: fixed;
+  left: calc(50% - 200px);
+  width: 400px;
+  bottom: calc(50% + 200px);
+}
+
+.paper .box-description {
+  position: fixed;
+  left: calc(50% - 200px);
+  width: 400px;
+  top: calc(50% + 200px);
+}

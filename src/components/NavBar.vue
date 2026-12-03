@@ -12,11 +12,11 @@ const { y: scroll } = useWindowScroll()
 <template>
   <header class="header z-40">
     <RouterLink
-      class="w-12 h-12 absolute xl:fixed m-5 select-none outline-none"
+      class="absolute xl:fixed left-8 top-8 h-7 flex items-center select-none outline-none font-ubuntu font-bold text-2xl sm:text-3xl leading-none whitespace-nowrap op85 hover:op100 transition-opacity"
       to="/"
       focusable="false"
     >
-      <Logo />
+      SR.
     </RouterLink>
     <button
       title="Scroll to top"
@@ -38,33 +38,24 @@ const { y: scroll } = useWindowScroll()
           <span class="lt-md:hidden">Projects</span>
           <div i-ri-lightbulb-line class="md:hidden" />
         </RouterLink>
-        <RouterLink to="/talks" class="lt-md:hidden" title="Talks">
-          Talks
+        <RouterLink to="/use" class="lt-md:hidden" title="Uses">
+          Uses
         </RouterLink>
-        <RouterLink to="/sponsors-list" title="Sponsors">
-          <span class="lt-md:hidden">Sponsors</span>
+        <RouterLink to="/support" title="Support">
+          <span class="lt-md:hidden">Support</span>
           <div i-ri-heart-line class="md:hidden" />
-        </RouterLink>
-        <RouterLink to="/podcasts" class="lt-md:hidden" title="Podcasts">
-          <div i-ri-mic-line />
-        </RouterLink>
-        <RouterLink to="/photos" title="Photos">
-          <div i-ri-camera-3-line />
         </RouterLink>
         <RouterLink to="/demos" title="Demos">
           <div i-ri-screenshot-line />
         </RouterLink>
-        <!-- <RouterLink to="/chat" title="Let's Chat">
-          <div i-ri-chat-1-line />
-        </RouterLink> -->
-        <a href="https://bsky.app/profile/antfu.me" target="_blank" title="Bluesky" class="lt-md:hidden">
-          <div i-ri-bluesky-line />
-        </a>
-        <a href="https://github.com/antfu" target="_blank" title="GitHub" class="lt-md:hidden">
-          <div i-uil-github-alt />
-        </a>
+        <RouterLink to="/photos" title="Photos">
+          <div i-ri-camera-3-line />
+        </RouterLink>
+        <RouterLink to="/socials" title="Socials" class="lt-md:hidden">
+          <div i-ri-link-unlink />
+        </RouterLink>
         <a href="/feed.xml" target="_blank" title="RSS" class="lt-md:hidden">
-          <div i-la-rss-square style="font-size:1.25rem; margin: 0 -0.125rem;" />
+          <div i-la-rss-square />
         </a>
         <ToggleTheme />
       </div>

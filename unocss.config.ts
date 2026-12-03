@@ -1,3 +1,4 @@
+import extractorPug from '@unocss/extractor-pug'
 import {
   createLocalFontProcessor,
 } from '@unocss/preset-web-fonts/local'
@@ -13,9 +14,9 @@ import {
 export default defineConfig({
   shortcuts: [
     {
-      'bg-base': 'bg-white dark:bg-black',
-      'color-base': 'text-black dark:text-white',
-      'border-base': 'border-[#8884]',
+      'bg-base': 'bg-[#f2ecff] dark:bg-[#0c0814]',
+      'color-base': 'text-[#171126] dark:text-[#f7f4ff]',
+      'border-base': 'border-[#9f8ec7]/25',
     },
     [
       /^btn-(\w+)$/,
@@ -45,14 +46,19 @@ export default defineConfig({
       fonts: {
         sans: 'Inter',
         mono: 'DM Mono',
+        code: 'DM Mono',
         condensed: 'Roboto Condensed',
         wisper: 'Bad Script',
+        ubuntu: 'Ubuntu',
       },
       processors: createLocalFontProcessor(),
     }),
   ],
   transformers: [
     transformerDirectives(),
+  ],
+  extractors: [
+    extractorPug(),
   ],
   safelist: [
     'i-ri-menu-2-fill',

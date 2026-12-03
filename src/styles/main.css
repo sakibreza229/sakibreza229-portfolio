@@ -1,7 +1,7 @@
 :root {
-  --c-bg: #fff;
-  --c-scrollbar: #eee;
-  --c-scrollbar-hover: #bbb;
+  --c-bg: #f2ecff;
+  --c-scrollbar: #e3d9f8;
+  --c-scrollbar-hover: #c7b6eb;
   color-scheme: light dark;
 }
 
@@ -12,14 +12,14 @@ html {
 }
 
 html.dark {
-  --c-bg: #050505;
-  --c-scrollbar: #111;
-  --c-scrollbar-hover: #222;
+  --c-bg: #0c0814;
+  --c-scrollbar: #171126;
+  --c-scrollbar-hover: #291f42;
   color-scheme: dark;
 }
 
 ::selection {
-  background: #8884;
+  background: rgba(167, 139, 250, 0.25);
 }
 
 #nprogress {
@@ -27,7 +27,7 @@ html.dark {
 }
 
 #nprogress .bar {
-  background: #888;
+  background: #a78bfa;
   opacity: 0.75;
   position: fixed;
   z-index: 1031;

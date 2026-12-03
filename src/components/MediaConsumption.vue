@@ -9,30 +9,30 @@ const type = computed<MediaType>(() => route.query.type as MediaType || 'anime')
 
 <template>
   <div font-mono>
-    <div flex="~ gap-2">
+    <div flex="~ gap-2 wrap">
       <RouterLink
         v-for="t of Object.keys(media)"
         :key="t"
         :to="{ query: { type: t } }"
         px-2
         class="border-none!"
-        :class="type === t ? 'bg-black dark:bg-white text-white! dark:text-black!' : ''"
+        :class="type === t ? 'bg-[#2a2240] dark:bg-[#e6e0f8] text-[#f2ecff]! dark:text-[#110e1a]!' : ''"
       >
         {{ t }}
       </RouterLink>
     </div>
 
     <template v-for="t of Object.keys(media)" :key="t">
-      <table v-show="type === t" lang="ja" font-400>
+      <table v-show="type === t" w-full font-400>
         <tbody>
-          <template v-for="m of media[type]" :key="m.name">
+          <template v-for="m of media[t]" :key="m.name">
             <tr v-if="!m.state" v-bind="m.lang ? { lang: m.lang } : {}">
-              <td>{{ m.name }}</td>
-              <td text-right>
-                {{ m.creator }}
+              <td>
+                <span>{{ m.name }}</span>
+                <span v-if="m.note" op50 text-xs ml-2 lt-sm:hidden>({{ m.note }})</span>
               </td>
-              <td v-if="m.note" lt-sm:hidden>
-                {{ m.note }}
+              <td text-right op75>
+                {{ m.creator }}
               </td>
             </tr>
           </template>

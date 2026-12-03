@@ -1,33 +1,27 @@
 ---
-title: Let's Chat - Anthony Fu
+title: Let's Chat - Sakib Reza
 display: Let's Chat!
-image: https://antfu.me/og-chat.png
+image: https://sakibreza.me/og-chat.png
 art: dots
 ---
 
 > [!IMPORTANT]
-> I am sorry I am currently busy on my personal changes and **NOT available for chat**. Feel free to interact with me on [Bluesky](https://bsky.app/profile/antfu.me) instead. I will be back soon! Thank you for your understanding.
+> I am currently tied up with ongoing work and **not available for scheduled chats** at the moment. You can still reach out to me through my [socials](/socials) — thank you for understanding!
 
-[中文 Chinese](/chat-zh)
+[বাংলা Bangla](/chat-bn)
 
-I consider myself incredibly fortunate to be involved in the open-source community, creating tools and resources that others find beneficial. I enjoy a lot doing open source, working and learning together with the fantastic community. I realize that many of you, like myself, are enthusiastic about contributing to open source projects but may be unsure where to begin. That I actually also struggled with along the way.
-
-So if you're curious about delving into open source but feel uncertain about taking the first step, or if you're already involved and have questions about your journey, I would be delighted to chat with you and share my experiences and insights to help you find your way.
+Building open-source software and exploring new ideas in tech has taught me a lot, and I love sharing what I have learned along the way. Whether you are just getting started with open source, curious about Linux and developer tooling, or stuck on a project problem, I enjoy having thoughtful conversations with fellow builders.
 
 ### Quick Chat
 
-I want to keep the conversation easy, open, and accessible. You can you use the link below to book a 10min chat with me. I deeply value my time, and I'm sure you do too, so I would appreciate it if you come prepared with some initial research and questions in mind. I am looking forward have a short while meaningful chat with you!
+If you have a focused question or want to bounce an idea around, you can request a short 15-minute chat. Coming with a bit of context or what you have already tried always helps make the conversation more useful for both of us.
 
-<CalCom link="antfu7/quick-chat" title="Book a chat" />
+<CalCom title="Book a chat" />
 
-> Note that I might not always be able to respond immediately and can possibly miss some inquiries. Do check back if the booking becomes **accepted**, otherwise I might not have seen it yet. If I missed your inquiry, feel free to book again in another time slot.
+> Please keep in mind that I may not be able to reply right away and occasionally miss requests. Check back to see if your slot is **confirmed** — if it is still pending or I missed it, feel free to pick another time.
 
-### Consultancy
+### Deep-Dive Session
 
-I am fairly limited in terms of the time I have, but I understand that more complex questions or in-depth discussions may require a longer time frame. If needed, I'm happy to do an hour consultancy call to help.
+For broader architecture discussions, debugging, or more involved open-source topics, a longer session works better. When my schedule opens up, I occasionally host 1-on-1 calls for deeper conversations.
 
-<CalCom link="antfu7/consult" title="Schedule a consultation" />
-
-## Credits
-
-The initiative was greatly inspired and motivated by [Daniel Roe's Open invitation](https://roe.dev/blog/open-invitation).
+<CalCom title="Schedule a consultation" />

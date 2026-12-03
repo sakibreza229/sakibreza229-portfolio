@@ -80,6 +80,7 @@ onKeyStroke('Escape', (e) => {
 </script>
 
 <template>
+  <CursorRing />
   <NavBar />
   <main class="px-7 py-10 of-x-hidden">
     <RouterView />
@@ -87,7 +88,7 @@ onKeyStroke('Escape', (e) => {
   </main>
   <Transition name="fade">
     <div v-if="imageModel" fixed top-0 left-0 right-0 bottom-0 z-500 backdrop-blur-7 @click="imageModel = undefined">
-      <div absolute top-0 left-0 right-0 bottom-0 bg-white:75 dark:bg-black:50 z--1 />
+      <div absolute top-0 left-0 right-0 bottom-0 bg-[#f2ecff]:80 dark:bg-[#0c0814]:60 z--1 />
       <!-- Photos keep their depth effect when zoomed in -->
       <img-auto-parallax
         v-if="imageModel.tagName === 'IMG-AUTO-PARALLAX'"
@@ -102,7 +103,7 @@ onKeyStroke('Escape', (e) => {
         block max-w-screen max-h-screen w-full h-full object-contain
       />
       <img v-else :src="imageModel.getAttribute('src') || undefined" :alt="imageAlt" :class="imageModel.className" max-w-screen max-h-screen w-full h-full object-contain>
-      <div v-if="imageAlt" text-white bg-white:75 dark:bg-black:50 absolute right-5 bottom-5 px2 py1 flex justify-center items-center>
+      <div v-if="imageAlt" text-[#171126] dark:text-[#f7f4ff] bg-[#f2ecff]:80 dark:bg-[#0c0814]:60 absolute right-5 bottom-5 px2 py1 flex justify-center items-center>
         {{ imageAlt }}
       </div>
     </div>

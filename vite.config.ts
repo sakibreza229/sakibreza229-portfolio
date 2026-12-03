@@ -7,7 +7,6 @@ import { rendererRich, transformerTwoslash } from '@shikijs/twoslash'
 import Vue from '@vitejs/plugin-vue'
 import fs from 'fs-extra'
 import matter from 'gray-matter'
-import { depthMaps } from 'img-auto-parallax-build/vite'
 import anchor from 'markdown-it-anchor'
 import GitHubAlerts from 'markdown-it-github-alerts'
 import LinkAttributes from 'markdown-it-link-attributes'
@@ -23,6 +22,7 @@ import Markdown from 'unplugin-vue-markdown/vite'
 import { defineConfig } from 'vite'
 import Inspect from 'vite-plugin-inspect'
 import Exclude from 'vite-plugin-optimize-exclude'
+import PSVG from 'vite-plugin-psvg'
 import SVG from 'vite-svg-loader'
 import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
@@ -47,10 +47,23 @@ export default defineConfig({
       '@vueuse/core',
       'dayjs',
       'dayjs/plugin/localizedFormat',
+      '@vueuse/shared',
+      '@vueuse/router',
+      'three',
+      'lodash-es',
+      'p5i',
+      'matter-js',
+      'matter-attractors',
+      'opentype.js',
+      'moveable',
+      'poly-decomp',
+      'pixi.js',
+      'simplex-noise',
     ],
   },
   plugins: [
     UnoCSS(),
+    PSVG(),
 
     VueRouter({
       extensions: ['.vue', '.md'],
@@ -71,12 +84,6 @@ export default defineConfig({
       },
     }),
 
-    // Generate `photos/*.depth.png` (skipped when up to date), so photos need no depth model in the browser
-    depthMaps({
-      include: 'photos/*.{jpg,jpeg,png}',
-      cacheFile: resolve(import.meta.dirname, 'data/photos-depth-cache.json'),
-    }),
-
     Vue({
       include: [/\.vue$/, /\.md$/],
       template: {
@@ -87,9 +94,7 @@ export default defineConfig({
     }),
 
     Markdown({
-      wrapperComponent: id => id.includes('/demo/')
-        ? 'WrapperDemo'
-        : 'WrapperPost',
+      wrapperComponent: 'WrapperPost',
       wrapperClasses: (id, code) => code.includes('@layout-full-width')
         ? ''
         : 'prose m-auto slide-enter-content',
@@ -204,7 +209,7 @@ export default defineConfig({
               ? fs.copy(`${id.slice(0, -3)}.png`, `public/${path}`)
               : generateOg(frontmatter.title!.replace(/\s-\s.*$/, '').trim(), `public/${path}`),
           )
-          frontmatter.image = `https://antfu.me/${path}`
+          frontmatter.image = `https://sakibreza.me/${path}`
         })()
         const head = defaults(frontmatter, options)
         return { head, frontmatter }

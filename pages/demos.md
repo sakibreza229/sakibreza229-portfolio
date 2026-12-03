@@ -1,8 +1,8 @@
 ---
-title: Demos - Anthony Fu
+title: Demos - Sakib Reza
 display: Demos
-subtitle: Demonstrations for projects I am working on from Tweets
-description: Demonstrations for projects I am working on from Tweets
+subtitle: Demonstrations and visual previews of projects I am working on
+description: Demonstrations and visual previews of projects I am working on
 art: dots
 ---
 
