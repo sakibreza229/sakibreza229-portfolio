@@ -2,6 +2,7 @@
 import type { Texture } from 'pixi.js'
 import { Application, Graphics, Particle, ParticleContainer } from 'pixi.js'
 import { createNoise3D } from 'simplex-noise'
+import { isDark } from '~/logics'
 
 const el = useTemplateRef('el')
 
@@ -24,7 +25,7 @@ function getForceOnPoint(x: number, y: number, z: number) {
 const mountedScope = effectScope()
 
 function createDotTexture(app: Application) {
-  const g = new Graphics().circle(0, 0, 1).fill(0x9B82F3)
+  const g = new Graphics().circle(0, 0, 1.25).fill(0xFFFFFF)
   return app.renderer.generateTexture(g)
 }
 
@@ -41,7 +42,7 @@ function addPoints({ dotTexture, particleContainer }: { dotTexture: Texture, par
       particle.anchorY = 0.5
       particleContainer.addParticle(particle)
 
-      const opacity = Math.random() * 0.5 + 0.5
+      const opacity = Math.random() * 0.15 + 0.85
       points.push({ x, y, opacity, particle })
     }
   }
@@ -68,6 +69,7 @@ async function setup() {
   const particleContainer = new ParticleContainer({
     dynamicProperties: { position: true, alpha: true },
   })
+  particleContainer.tint = isDark.value ? 0xC4B5FD : 0x5B21B6
   app.stage.addChild(particleContainer)
 
   const dotTexture = createDotTexture(app)
@@ -85,11 +87,14 @@ async function setup() {
 
       particle.x = nx
       particle.y = ny
-      particle.alpha = (Math.abs(Math.cos(rad)) * 0.8 + 0.2) * opacity
+      particle.alpha = (Math.abs(Math.cos(rad)) * 0.35 + 0.65) * opacity
     }
   })
 
   mountedScope.run(() => {
+    watch(isDark, (dark) => {
+      particleContainer.tint = dark ? 0xC4B5FD : 0x5B21B6
+    })
     useEventListener('resize', async () => {
       w = window.innerWidth
       h = window.innerHeight
@@ -118,5 +123,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="el" z--1 fixed size-screen left-0 right-0 top-0 bottom-0 pointer-events-none dark:invert />
+  <div ref="el" z--1 fixed size-screen left-0 right-0 top-0 bottom-0 pointer-events-none op20 />
 </template>

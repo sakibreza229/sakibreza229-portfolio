@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
+import { isDark } from '~/logics'
 import { initCanvas } from '~/utils/100'
 
 const el = ref<HTMLCanvasElement | null>(null)
 
-onMounted(() => {
+function draw() {
   if (!el.value)
     return
   const { ctx } = initCanvas(el.value, 400, 400)
-  ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)'
+  ctx.clearRect(0, 0, 400, 400)
+  ctx.strokeStyle = isDark.value ? 'rgba(230, 224, 248, 0.35)' : 'rgba(42, 34, 64, 0.35)'
   ctx.lineWidth = 1
 
   const step = 25
@@ -19,7 +21,10 @@ onMounted(() => {
       ctx.stroke()
     }
   }
-})
+}
+
+onMounted(draw)
+watch(isDark, draw)
 </script>
 
 <template lang="pug">

@@ -6,23 +6,32 @@
   place-items: center;
   user-select: none;
   justify-content: center;
-  background: white;
-  color: #222;
+  background: var(--c-bg, #f2ecff);
+  color: #2a2240;
   font-family: var(--font-mono, 'DM Mono', monospace);
 }
 
 html.dark .paper {
-  filter: invert(1) hue-rotate(180deg);
+  background: var(--c-bg, #0c0814);
+  color: #e6e0f8;
 }
 
 .paper .link {
-  color: #a3a3a3;
+  color: #7c7296;
   transition: color 0.15s ease;
   user-select: none;
 }
 
 .paper .link:hover {
-  color: #404040;
+  color: #2a2240;
+}
+
+html.dark .paper .link {
+  color: #8f84ab;
+}
+
+html.dark .paper .link:hover {
+  color: #e6e0f8;
 }
 
 .paper .centered {
@@ -49,7 +58,7 @@ html.dark .paper {
 }
 
 .paper .box:not(.borderless) {
-  border: 1px solid black;
+  border: 1px solid rgba(159, 142, 199, 0.35);
 }
 
 .paper .box-heading {

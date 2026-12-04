@@ -13,9 +13,9 @@ const active = ref(false)
 
 <template lang='pug'>
 .note.font-normal.font-mono(:class='{active}' v-if='!hide')
-  .handle.fixed.border.border-gray-200.text-center.p-2.op50.bg-white.bg-opacity-50(@click='active=true') i
-  .modal-bg.bg-black.fixed.top-0.left-0.right-0.bottom-0(@click='active=false')
-  .content.border.border-gray-200.p-8.fixed.bottom-0.bg-white.shadow
+  .handle.fixed.border.border-base.text-center.p-2.op50.bg-base.bg-opacity-60(@click='active=true') i
+  .modal-bg.fixed.top-0.left-0.right-0.bottom-0(class="bg-[#0c0814]" @click='active=false')
+  .content.border.border-base.p-8.fixed.bottom-0.bg-base.shadow
     slot
 
     br
